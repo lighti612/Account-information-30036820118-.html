@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Interface Closed</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      font-family: "Courier New", Courier, monospace;
+      color: #ffffff;
+    }/* Hacker-style animated background */
+.matrix {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(0,255,120,0.15), transparent 40%), #000;
+  overflow: hidden;
+  z-index: 0;
+}
+.matrix span {
+  position: absolute;
+  top: -20%;
+  color: rgba(0,255,120,0.9);
+  font-size: 14px;
+  animation: fall linear infinite;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(0,255,120,0.6);
+}
+@keyframes fall {
+  to { transform: translateY(140vh); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 42px 34px;
+  border-radius: 14px;
+  max-width: 460px;
+  width: 92%;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+}
+
+.icon {
+  font-size: 54px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.error {
+  color: #ff4d4d;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 10px 0 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+p {
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.code {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.blink {
+  animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+  </style>
+</head>
+<body>  <!-- Animated hacker background -->  <div class="matrix" id="matrix"></div>  <div class="container">
+    <div class="icon">⚠️</div>
+    <div class="error">ERROR !</div>
+    <h1>Your account information interface has been closed</h1>
+    <p>
+      Access to this interface has been terminated due to a system security event.
+      Unauthorized interaction is restricted.
+    </p>
+    <div class="code blink" id="code">0000000000</div>
+  </div>  <script>
+    // Generate falling hacker code
+    const matrix = document.getElementById('matrix');
+    const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&';
+
+    for (let i = 0; i < 60; i++) {
+      const span = document.createElement('span');
+      span.textContent = Array.from({length: 20}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (5 + Math.random() * 10) + 's';
+      span.style.opacity = Math.random();
+      matrix.appendChild(span);
+    }
+
+    // Generate random 10-digit number
+    function randomDigits() {
+      return Math.floor(1000000000 + Math.random() * 9000000000);
+    }
+
+    const codeEl = document.getElementById('code');
+    setInterval(() => {
+      codeEl.textContent = randomDigits();
+    }, 900);
+  </script></body>
+</html>
